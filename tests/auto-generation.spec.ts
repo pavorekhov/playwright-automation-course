@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('Auto generation', async ({ page }) => {
-  await page.goto('https://playground.bondaracademy.com/');
+  await page.goto('/');
   await page.getByRole('link', { name: 'Forms' }).click();
   await page.getByRole('link', { name: 'Form Layouts' }).click();
   await page.getByRole('textbox', { name: 'Jane Doe' }).fill('Paul Smith');
