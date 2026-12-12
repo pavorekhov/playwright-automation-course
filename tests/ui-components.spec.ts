@@ -12,7 +12,7 @@ test.describe('Form Layouts page', () => {
     await page.getByText('Form Layouts').click();
   });
 
-  test('Input fields', async({ page }, testInfo) => {
+  test('Input fields', {tag: ['@smoke', '@fields']}, async({ page }, testInfo) => {
     if(testInfo.retry){
        //clean test data
     }
@@ -30,7 +30,7 @@ test.describe('Form Layouts page', () => {
     await expect(usingTheGridEmailInput).toHaveValue(/teste.com/);
   });
 
-  test('Radio buttons', async({ page }) => {
+  test('Radio buttons', {tag: ['@smoke', '@radio']}, async({ page }) => {
     const usingTheGridForm = page.locator('nb-card', { hasText: 'Using the Grid'});
     await usingTheGridForm.getByLabel('Option 1').check({ force: true });
     await usingTheGridForm.getByRole('radio', { name: 'Option 2'}).check({ force: true });
@@ -42,6 +42,21 @@ test.describe('Form Layouts page', () => {
     // it is better doing like this
     await expect(usingTheGridForm.getByRole('radio', { name: 'Option 2'})).toBeChecked();
     await expect(usingTheGridForm.getByRole('radio', { name: 'Option 1'})).not.toBeChecked();
+  });
+
+  test('Radio buttons with Visual testing', {tag: ['@smoke', '@radio']}, async({ page }) => {
+    const usingTheGridForm = page.locator('nb-card', { hasText: 'Using the Grid'});
+    await usingTheGridForm.getByLabel('Option 2').check({ force: true });
+    await usingTheGridForm.getByRole('radio', { name: 'Option 1'}).check({ force: true });
+    await expect(usingTheGridForm).toHaveScreenshot({ maxDiffPixels: 100 });
+
+    // // prefer not doing like this
+    // const radioStatus = await usingTheGridForm.getByRole('radio', { name: 'Option 2'}).isChecked();
+    // expect(radioStatus).toBeTruthy();
+
+    // // it is better doing like this
+    // await expect(usingTheGridForm.getByRole('radio', { name: 'Option 2'})).toBeChecked();
+    // await expect(usingTheGridForm.getByRole('radio', { name: 'Option 1'})).not.toBeChecked();
   });
 });
 

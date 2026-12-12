@@ -64,10 +64,16 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
 
+    {
+      name: 'mobile-tests',
+      // use: { ...devices['iPhone 17 Pro'] },
+      use: { ...devices['Pixel 10 Pro'] },
+    },
+
     /* Test against mobile viewports. */
     // {
     //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
+      // use: { ...devices['Pixel 5'] },
     // },
     // {
     //   name: 'Mobile Safari',

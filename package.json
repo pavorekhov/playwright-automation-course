@@ -7,7 +7,8 @@
     "po-test-chromium": "npx playwright test test-with-page-objects.spec.ts --project=chromium",
     "po-test-chromium:qa": "TEST_ENV=qa npx playwright test test-with-page-objects.spec.ts --project=chromium",
     "po-test-firefox": "npx playwright test test-with-page-objects.spec.ts --project=firefox",
-    "po-test-all": "npm run po-test-chromium && npm run po-test-firefox"
+    "po-test-all": "npm run po-test-chromium && npm run po-test-firefox",
+    "test:mobile": "env -u GIO_MODULE_DIR -u GTK_EXE_PREFIX -u GTK_PATH -u GSETTINGS_SCHEMA_DIR -u GTK_IM_MODULE_FILE playwright test tests/test-mobile.spec.ts --project=mobile-tests --workers=1"
   },
   "keywords": [],
   "author": "",
